@@ -1,0 +1,10 @@
+{
+  "dart.flutterSdkPath": ".fvm/flutter_sdk",
+  // Optional: hides FVM cache files from VS Code file search & explorer to keep IDE clean
+  "search.exclude": {
+    "**/.fvm": true
+  },
+  "files.watcherExclude": {
+    "**/.fvm": true
+  }
+}
