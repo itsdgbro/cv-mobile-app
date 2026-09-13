@@ -32,12 +32,12 @@ class _IntroScreen extends State<IntroScreen> {
             ),
 
             Positioned(
-              left: 450,
-              top: 200,
+              left: 180,
+              bottom: 300,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  Image.asset('assets/images/cloud.png', width: 300),
+                  Image.asset('assets/images/cloud.png', width: 280),
 
                   const Column(
                     mainAxisSize: MainAxisSize.min,
