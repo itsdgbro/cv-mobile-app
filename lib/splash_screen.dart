@@ -1,6 +1,6 @@
 import 'dart:async';
+import 'package:chimpvine_mobile_app/features/setup/presentation/screens/permission_screen.dart';
 import 'package:flutter/material.dart';
-import 'home_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -17,7 +17,7 @@ class _SplashScreenState extends State<SplashScreen> {
     Timer(const Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const HomeScreen()),
+        MaterialPageRoute(builder: (context) => const PermissionScreen()),
       );
     });
   }
@@ -26,11 +26,14 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Image.asset('assets/images/ChimpVine.png', width: 150, height: 150),
-          ],
+        child: AnimatedRotation(
+          turns: 1,
+          duration: const Duration(seconds: 3),
+          child: Image.asset(
+            'assets/images/ChimpVine.png',
+            width: 150,
+            height: 150,
+          ),
         ),
       ),
     );
