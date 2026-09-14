@@ -1,3 +1,5 @@
+import 'package:chimpvine_mobile_app/features/setup/presentation/screens/home_screen.dart';
+import 'package:chimpvine_mobile_app/features/setup/presentation/screens/intro_screen_two.dart';
 import 'package:chimpvine_mobile_app/features/setup/presentation/widgets/skip_button.dart';
 import 'package:flutter/material.dart';
 
@@ -26,14 +28,14 @@ class _IntroScreen extends State<IntroScreen> {
         child: Stack(
           children: [
             Positioned(
-              left: 40,
+              left: 20,
               bottom: 30,
               child: Image.asset('assets/images/champ.png', height: 280),
             ),
 
             Positioned(
-              left: 180,
-              bottom: 300,
+              left: 150,
+              bottom: 200,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
@@ -77,7 +79,20 @@ class _IntroScreen extends State<IntroScreen> {
               ),
             ),
 
-            Positioned(right: 15, bottom: 40, child: const SkipButton()),
+            Positioned(
+              right: 15,
+              bottom: 40,
+              child: SkipButton(
+                onPressed: () {
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const IntroScreenTwo(),
+                    ),
+                  );
+                },
+              ),
+            ),
           ],
         ),
       ),
