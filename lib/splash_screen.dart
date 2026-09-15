@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:chimpvine_mobile_app/features/setup/presentation/screens/permission_screen.dart';
+import 'package:chimpvine_mobile_app/features/setup/presentation/screens/onboarding_screen.dart';
 import 'package:flutter/material.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -14,10 +14,10 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
 
-    Timer(const Duration(seconds: 3), () {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const PermissionScreen()),
+    Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const OnboardingScreen()),
       );
     });
   }
