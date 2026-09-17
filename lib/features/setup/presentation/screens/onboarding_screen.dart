@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:chimpvine_mobile_app/features/setup/presentation/screens/home_screen.dart';
+import 'package:chimpvine_mobile_app/features/setup/presentation/screens/account_setup_screen.dart';
 import 'package:chimpvine_mobile_app/features/setup/presentation/widgets/permission_page.dart';
 import 'package:chimpvine_mobile_app/features/setup/presentation/widgets/story_page.dart';
 import 'package:flutter/material.dart';
@@ -75,7 +75,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _storyTimer?.cancel();
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const HomeScreen()),
+      MaterialPageRoute(builder: (_) => const AccountSetupScreen()),
     );
   }
 
