@@ -1,3 +1,4 @@
+import 'package:chimpvine_mobile_app/features/setup/presentation/screens/dashboard_screen.dart';
 import 'package:chimpvine_mobile_app/features/setup/presentation/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -20,9 +21,9 @@ class _EarthLandingScreenState extends State<EarthLandingScreen> {
   }
 
   void _goHome() {
-    Navigator.of(
-      context,
-    ).pushReplacement(MaterialPageRoute(builder: (_) => const HomeScreen()));
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const DashboardScreen()),
+    );
   }
 
   @override
