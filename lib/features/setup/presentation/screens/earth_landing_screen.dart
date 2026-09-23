@@ -1,5 +1,4 @@
-import 'package:chimpvine_mobile_app/features/setup/presentation/screens/dashboard_screen.dart';
-import 'package:chimpvine_mobile_app/features/setup/presentation/screens/home_screen.dart';
+import 'package:chimpvine_mobile_app/features/dashboard/presentation/screens/dashboard_screen.dart';
 import 'package:flutter/material.dart';
 
 class EarthLandingScreen extends StatefulWidget {

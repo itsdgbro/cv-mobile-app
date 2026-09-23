@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 class ProfileMenu extends StatefulWidget {
   final bool isSoundOn;
   final VoidCallback onSoundToggle;
+  final VoidCallback onProfileTap;
 
   const ProfileMenu({
     super.key,
     required this.isSoundOn,
     required this.onSoundToggle,
+    required this.onProfileTap,
   });
 
   @override
@@ -38,20 +40,22 @@ class _ProfileMenuState extends State<ProfileMenu> {
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           // PROFILE LOGO
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.white,
-              border: Border.all(color: Colors.white, width: 2),
-            ),
-            padding: const EdgeInsets.all(3),
-
-            child: ClipOval(
-              child: Image.asset(
-                'assets/images/profile.png',
-                fit: BoxFit.cover,
+          GestureDetector(
+            onTap: widget.onProfileTap,
+            child: Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white,
+                border: Border.all(color: Colors.white, width: 2),
+              ),
+              padding: const EdgeInsets.all(3),
+              child: ClipOval(
+                child: Image.asset(
+                  'assets/images/profile.png',
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
           ),
