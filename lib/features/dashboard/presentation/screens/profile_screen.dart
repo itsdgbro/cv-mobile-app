@@ -17,74 +17,82 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
         child: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final isWide = constraints.maxWidth >= 650;
+          child: Builder(
+            builder: (context) {
+              final contentWidth = MediaQuery.sizeOf(context).width - 48;
+              final isWide = contentWidth >= 650;
+              final cardWidth = contentWidth.clamp(0.0, 760.0).toDouble();
 
-              return SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(24, 18, 24, 32),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          onPressed: () => Navigator.of(context).pop(),
-                          icon: const Icon(
-                            Icons.arrow_back,
+              return SizedBox(
+                width: double.infinity,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(24, 18, 24, 32),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          IconButton(
+                            onPressed: () => Navigator.of(context).pop(),
+                            icon: const Icon(
+                              Icons.arrow_back,
+                              color: Colors.white,
+                            ),
+                            tooltip: 'Back',
+                          ),
+                          const Spacer(),
+                          Image.asset(
+                            'assets/images/chimpvine_logo.png',
+                            width: 170,
+                          ),
+                          const Spacer(),
+                          const SizedBox(width: 48),
+                        ],
+                      ),
+                      const SizedBox(height: 28),
+                      ConstrainedBox(
+                        constraints: BoxConstraints.tightFor(width: cardWidth),
+                        child: Container(
+                          padding: EdgeInsets.all(isWide ? 14 : 10),
+                          decoration: BoxDecoration(
                             color: Colors.white,
+                            borderRadius: BorderRadius.circular(22),
+                            border: Border.all(
+                              color: const Color(0xff8b3ed6),
+                              width: 4,
+                            ),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0x55000000),
+                                blurRadius: 8,
+                                offset: Offset(0, 4),
+                              ),
+                            ],
                           ),
-                          tooltip: 'Back',
-                        ),
-                        const Spacer(),
-                        Image.asset(
-                          'assets/images/chimpvine_logo.png',
-                          width: 170,
-                        ),
-                        const Spacer(),
-                        const SizedBox(width: 48),
-                      ],
-                    ),
-                    const SizedBox(height: 28),
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 760),
-                      child: Container(
-                        padding: EdgeInsets.all(isWide ? 14 : 10),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(22),
-                          border: Border.all(
-                            color: const Color(0xff8b3ed6),
-                            width: 4,
-                          ),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Color(0x55000000),
-                              blurRadius: 8,
-                              offset: Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: Flex(
-                          direction: isWide ? Axis.horizontal : Axis.vertical,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            SizedBox(
-                              width: isWide ? 210 : null,
-                              child: const ProfileNavigation(),
-                            ),
-                            if (isWide)
-                              const SizedBox(width: 18)
-                            else
-                              const SizedBox(height: 18),
-                            Expanded(
-                              flex: isWide ? 1 : 0,
-                              child: const ProfileDetails(),
-                            ),
-                          ],
+                          child: isWide
+                              ? const Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(
+                                      width: 210,
+                                      child: ProfileNavigation(),
+                                    ),
+                                    SizedBox(width: 18),
+                                    Expanded(child: ProfileDetails()),
+                                  ],
+                                )
+                              : const Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    ProfileNavigation(),
+                                    SizedBox(height: 18),
+                                    ProfileDetails(),
+                                  ],
+                                ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               );
             },
