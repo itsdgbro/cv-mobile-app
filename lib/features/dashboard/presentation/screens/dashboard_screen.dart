@@ -2,6 +2,7 @@ import 'package:chimpvine_mobile_app/features/dashboard/presentation/screens/pro
 import 'package:chimpvine_mobile_app/features/dashboard/presentation/widgets/dashboard_decorations.dart';
 import 'package:chimpvine_mobile_app/features/dashboard/presentation/widgets/dashboard_header.dart';
 import 'package:chimpvine_mobile_app/features/dashboard/presentation/widgets/dashboard_options.dart';
+import 'package:chimpvine_mobile_app/features/game/presentation/screens/game_selection_screen.dart';
 import 'package:flutter/material.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -28,6 +29,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
     ).push(MaterialPageRoute(builder: (_) => const ProfileScreen()));
   }
 
+  void openFunGames() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const GameSelectionScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
@@ -47,6 +54,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
         child: SafeArea(
           child: Stack(
             children: [
+              const Positioned.fill(
+                child: IgnorePointer(child: DashboardDecorations()),
+              ),
               Positioned.fill(
                 child: DashboardHeader(
                   isSoundOn: isSoundOn,
@@ -58,9 +68,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 top: screenHeight * 0.16,
                 left: 0,
                 right: 0,
-                child: DashboardOptions(isSoundOn: isSoundOn),
+                child: DashboardOptions(
+                  isSoundOn: isSoundOn,
+                  onFunGamesTap: openFunGames,
+                ),
               ),
-              const Positioned.fill(child: DashboardDecorations()),
             ],
           ),
         ),

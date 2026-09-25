@@ -20,9 +20,12 @@ class HomeOptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
         width: width,
         height: height,
         decoration: BoxDecoration(
@@ -78,6 +81,7 @@ class HomeOptionCard extends StatelessWidget {
               ),
             ),
           ],
+        ),
         ),
       ),
     );

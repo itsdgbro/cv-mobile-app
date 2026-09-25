@@ -2,9 +2,14 @@ import 'package:chimpvine_mobile_app/features/dashboard/presentation/widgets/hom
 import 'package:flutter/material.dart';
 
 class DashboardOptions extends StatelessWidget {
-  const DashboardOptions({super.key, required this.isSoundOn});
+  const DashboardOptions({
+    super.key,
+    required this.isSoundOn,
+    required this.onFunGamesTap,
+  });
 
   final bool isSoundOn;
+  final VoidCallback onFunGamesTap;
 
   void _handleOptionTap(String option) {
     print('$option clicked');
@@ -12,6 +17,7 @@ class DashboardOptions extends StatelessWidget {
     if (isSoundOn) {
       print('Play sound');
     }
+
   }
 
   @override
@@ -48,7 +54,7 @@ class DashboardOptions extends StatelessWidget {
                   isSelected: true,
                   width: 190,
                   height: 120,
-                  onTap: () => _handleOptionTap('Fun Games'),
+                  onTap: onFunGamesTap,
                 ),
                 const SizedBox(width: 15),
                 HomeOptionCard(
