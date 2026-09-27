@@ -1,35 +1,64 @@
 import 'package:flutter/material.dart';
 
 class GameSelectionHeader extends StatelessWidget {
-  const GameSelectionHeader({required this.onBack, super.key});
+  const GameSelectionHeader({
+    required this.onBack,
+    required this.onMenu,
+    required this.onFilter,
+    super.key,
+  });
 
   final VoidCallback? onBack;
+  final VoidCallback onMenu;
+  final VoidCallback onFilter;
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 4, 16, 8),
+  Widget build(BuildContext context) => SizedBox(
+    height: 44,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
       child: Row(
         children: [
           IconButton(
-            onPressed: onBack,
-            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+            onPressed: onBack ?? onMenu,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints.tightFor(width: 36, height: 40),
+            icon: Icon(
+              onBack == null ? Icons.menu_rounded : Icons.arrow_back_rounded,
+              color: const Color(0xffff8f32),
+            ),
+            tooltip: onBack == null ? 'Menu' : 'Back',
           ),
           const Spacer(),
           Image.asset(
             'assets/images/chimpvine_logo.png',
-            width: 125,
-            height: 42,
+            width: 116,
+            height: 35,
             fit: BoxFit.contain,
           ),
           const Spacer(),
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.tune_rounded, color: Colors.white),
-            tooltip: 'Options',
+          SizedBox(
+            height: 28,
+            child: FilledButton.icon(
+              onPressed: onFilter,
+              icon: const Icon(Icons.tune_rounded, size: 13),
+              label: const Text('Filter'),
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xffff8f32),
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 9),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                textStyle: const TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
           ),
         ],
       ),
-    );
-  }
+    ),
+  );
 }

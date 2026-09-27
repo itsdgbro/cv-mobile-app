@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 abstract final class GameSelectionData {
+  static const subjects = ['English', 'Mathematics'];
+
   static const colors = [
     Color(0xffffbb45),
     Color(0xff58c7a7),
