@@ -30,9 +30,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   void openFunGames() {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const GameSelectionScreen()),
-    );
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const GameSelectionScreen()));
   }
 
   @override
