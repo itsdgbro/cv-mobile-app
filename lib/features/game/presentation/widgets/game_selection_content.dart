@@ -100,22 +100,29 @@ class _Levels extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => GridView.count(
-    crossAxisCount: wide ? 7 : 3,
-    crossAxisSpacing: 10,
-    mainAxisSpacing: 10,
+    crossAxisCount: wide ? 4 : 3,
+    crossAxisSpacing: wide ? 18 : 10,
+    mainAxisSpacing: wide ? 6 : 10,
+    childAspectRatio: wide ? 1.35 : 1,
     children: List.generate(
       7,
-      (level) => InkWell(
-        onTap: () => onSelect(level),
-        child: Container(
-          decoration: BoxDecoration(
-            border: selected == level
-                ? Border.all(color: Colors.white, width: 2)
-                : null,
-          ),
-          child: Image.asset(
-            'assets/images/level$level.png',
-            fit: BoxFit.contain,
+      (level) => Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () => onSelect(level),
+          child: Container(
+            decoration: BoxDecoration(
+              border: selected == level
+                  ? Border.all(color: Colors.white, width: 2)
+                  : null,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            padding: const EdgeInsets.all(2),
+            child: Image.asset(
+              'assets/images/level$level.png',
+              fit: BoxFit.contain,
+            ),
           ),
         ),
       ),

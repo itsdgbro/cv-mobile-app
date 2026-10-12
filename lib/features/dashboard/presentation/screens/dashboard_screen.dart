@@ -54,9 +54,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
         child: SafeArea(
           child: Stack(
             children: [
-              const Positioned.fill(
-                child: IgnorePointer(child: DashboardDecorations()),
-              ),
               Positioned.fill(
                 child: DashboardHeader(
                   isSoundOn: isSoundOn,
@@ -72,6 +69,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   isSoundOn: isSoundOn,
                   onFunGamesTap: openFunGames,
                 ),
+              ),
+              const Positioned.fill(
+                child: IgnorePointer(child: DashboardDecorations()),
               ),
             ],
           ),

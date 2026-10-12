@@ -52,22 +52,10 @@ class HomeOptionCard extends StatelessWidget {
                 child: Text(
                   title,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: const Color(0xff542185),
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     height: 0.95,
-                    shadows: const [
-                      Shadow(
-                        color: Colors.deepPurple,
-                        offset: Offset(1, 1),
-                        blurRadius: 0,
-                      ),
-                      Shadow(
-                        color: Colors.deepPurple,
-                        offset: Offset(-1, -1),
-                        blurRadius: 0,
-                      ),
-                    ],
                   ),
                 ),
               ),

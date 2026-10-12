@@ -35,6 +35,7 @@ class _GameSelectionScreenState extends State<GameSelectionScreen> {
               children: [
                 GameSelectionHeader(
                   onBack: _page == 0 ? null : () => setState(() => _page--),
+                  showLogo: _page != 1,
                   onMenu: () => ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('ChimpVine games')),
                   ),
@@ -49,15 +50,21 @@ class _GameSelectionScreenState extends State<GameSelectionScreen> {
                         ? 'Choose Level › ${GameSelectionData.subjects[_subject]}'
                         : 'Fun Games › Level $_level › ${GameSelectionData.subjects[_subject]}',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
+                      fontSize: _page == 1 ? 22 : 14,
                     ),
                   ),
                 ),
                 Expanded(
                   child: Padding(
-                    padding: EdgeInsets.fromLTRB(18, 14, 18, wide ? 24 : 72),
+                    padding: EdgeInsets.fromLTRB(
+                      18,
+                      _page == 1 && wide ? 4 : 14,
+                      18,
+                      _page == 1 ? 4 : (wide ? 24 : 72),
+                    ),
                     child: GameSelectionContent(
                       page: _page,
                       wide: wide,
@@ -80,13 +87,14 @@ class _GameSelectionScreenState extends State<GameSelectionScreen> {
                     ),
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 10),
-                  child: Text(
-                    '•  •  •  •',
-                    style: TextStyle(color: Color(0xffffbd49), fontSize: 13),
+                if (_page != 1)
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 10),
+                    child: Text(
+                      '•  •  •  •',
+                      style: TextStyle(color: Color(0xffffbd49), fontSize: 13),
+                    ),
                   ),
-                ),
               ],
             ),
           ),
@@ -320,92 +328,98 @@ class _GameResultScreenState extends State<GameResultScreen> {
                       ),
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(8, 36, 8, 6),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              children: [
-                                Text(
-                                  'XP Points',
-                                  style: TextStyle(
-                                    color: accent.withValues(alpha: .55),
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 10,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Container(
-                                  width: 88,
-                                  height: 21,
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xffc9a9fa),
-                                    borderRadius: BorderRadius.circular(14),
-                                  ),
-                                  child: Text(
-                                    failed ? '0' : '100',
-                                    style: const TextStyle(
-                                      color: Color(0xff8139d7),
-                                      fontWeight: FontWeight.w900,
-                                      fontSize: 15,
+                        child: SingleChildScrollView(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    'XP Points',
+                                    style: TextStyle(
+                                      color: accent.withValues(alpha: .55),
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 10,
                                     ),
                                   ),
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  'REWARD',
-                                  style: TextStyle(
-                                    color: accent.withValues(alpha: .55),
-                                    fontSize: 9,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Image.asset(
-                                      'assets/images/coin_img.png',
-                                      width: 25,
-                                      height: 19,
+                                  const SizedBox(height: 2),
+                                  Container(
+                                    width: 88,
+                                    height: 21,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xffc9a9fa),
+                                      borderRadius: BorderRadius.circular(14),
                                     ),
-                                    const SizedBox(width: 3),
-                                    Text(
-                                      failed ? '0' : '200',
+                                    child: Text(
+                                      failed ? '0' : '100',
                                       style: const TextStyle(
-                                        color: Color(0xff2384ec),
+                                        color: Color(0xff8139d7),
                                         fontWeight: FontWeight.w900,
-                                        fontSize: 13,
+                                        fontSize: 15,
                                       ),
                                     ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                            SizedBox(
-                              height: 26,
-                              child: FilledButton(
-                                style: FilledButton.styleFrom(
-                                  backgroundColor: const Color(0xff56df00),
-                                  foregroundColor: Colors.white,
-                                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  visualDensity: VisualDensity.compact,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 15,
                                   ),
-                                  minimumSize: const Size(0, 22),
-                                  textStyle: const TextStyle(
-                                    fontSize: 9,
-                                    fontWeight: FontWeight.w900,
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    'REWARD',
+                                    style: TextStyle(
+                                      color: accent.withValues(alpha: .55),
+                                      fontSize: 9,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
-                                ),
-                                onPressed: () => failed
-                                    ? setState(() => failed = false)
-                                    : Navigator.pop(context),
-                                child: Text(failed ? 'TRY AGAIN' : 'OK'),
+                                  const SizedBox(height: 1),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Image.asset(
+                                        'assets/images/coin_img.png',
+                                        width: 25,
+                                        height: 19,
+                                      ),
+                                      const SizedBox(width: 3),
+                                      Text(
+                                        failed ? '0' : '200',
+                                        style: const TextStyle(
+                                          color: Color(0xff2384ec),
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 13,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
                               ),
-                            ),
-                          ],
+                              const SizedBox(height: 8),
+                              SizedBox(
+                                width: 120,
+                                height: 48,
+                                child: FilledButton(
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: const Color(0xff56df00),
+                                    foregroundColor: Colors.white,
+                                    tapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                    visualDensity: VisualDensity.compact,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 22,
+                                    ),
+                                    minimumSize: const Size(120, 48),
+                                    textStyle: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                  onPressed: () => failed
+                                      ? setState(() => failed = false)
+                                      : Navigator.pop(context),
+                                  child: Text(failed ? 'TRY AGAIN' : 'OK'),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
