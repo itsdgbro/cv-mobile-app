@@ -7,56 +7,76 @@ class DashboardHeader extends StatelessWidget {
     required this.isSoundOn,
     required this.onSoundToggle,
     required this.onProfileTap,
+    required this.onSettingsTap,
   });
 
   final bool isSoundOn;
   final VoidCallback onSoundToggle;
   final VoidCallback onProfileTap;
+  final VoidCallback onSettingsTap;
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Positioned(
-          left: 25,
-          top: 15,
-          child: Image.asset('assets/images/chimpvine_logo.png', width: 185),
-        ),
-        Positioned(
-          right: 75,
-          top: 20,
-          child: const Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                'Welcome Back,',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 720;
+        final avatarSize = (constraints.maxWidth * 0.055)
+            .clamp(compact ? 34.0 : 44.0, compact ? 40.0 : 52.0)
+            .toDouble();
+        final logoWidth = (constraints.maxWidth * 0.20)
+            .clamp(120.0, 185.0)
+            .toDouble();
+
+        return Stack(
+          children: [
+            Positioned(
+              left: compact ? 20 : 25,
+              top: 8,
+              child: Image.asset(
+                'assets/images/chimpvine_logo.png',
+                width: logoWidth,
               ),
-              Text(
-                'Bishal Kumar Shrestha',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                ),
+            ),
+            Positioned(
+              right: avatarSize + 26,
+              top: 10,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    'Welcome Back,',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: compact ? 10 : 15,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    'Bishal Kumar Shrestha',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: compact ? 9 : 14,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
-        Positioned(
-          right: 20,
-          top: 15,
-          child: ProfileMenu(
-            isSoundOn: isSoundOn,
-            onSoundToggle: onSoundToggle,
-            onProfileTap: onProfileTap,
-          ),
-        ),
-      ],
+            ),
+            Positioned(
+              right: 18,
+              top: 8,
+              child: ProfileMenu(
+                isSoundOn: isSoundOn,
+                avatarSize: avatarSize,
+                compact: compact,
+                onSoundToggle: onSoundToggle,
+                onProfileTap: onProfileTap,
+                onSettingsTap: onSettingsTap,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

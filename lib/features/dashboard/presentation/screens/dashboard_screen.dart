@@ -1,3 +1,4 @@
+import 'package:chimpvine_mobile_app/device_permission_service.dart';
 import 'package:chimpvine_mobile_app/features/dashboard/presentation/screens/profile_screen.dart';
 import 'package:chimpvine_mobile_app/features/dashboard/presentation/widgets/dashboard_decorations.dart';
 import 'package:chimpvine_mobile_app/features/dashboard/presentation/widgets/dashboard_header.dart';
@@ -13,7 +14,7 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  bool isSoundOn = true;
+  bool isSoundOn = false;
 
   void toggleSound() {
     setState(() {
@@ -37,7 +38,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenSize = MediaQuery.sizeOf(context);
+    final topInset = MediaQuery.paddingOf(context).top;
 
     return Scaffold(
       body: Container(
@@ -52,28 +54,42 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
 
         child: SafeArea(
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: DashboardHeader(
-                  isSoundOn: isSoundOn,
-                  onSoundToggle: toggleSound,
-                  onProfileTap: openProfile,
-                ),
-              ),
-              Positioned(
-                top: screenHeight * 0.16,
-                left: 0,
-                right: 0,
-                child: DashboardOptions(
-                  isSoundOn: isSoundOn,
-                  onFunGamesTap: openFunGames,
-                ),
-              ),
-              const Positioned.fill(
-                child: IgnorePointer(child: DashboardDecorations()),
-              ),
-            ],
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final isLandscape = screenSize.width > screenSize.height;
+              final optionsTop = isLandscape
+                  ? (screenSize.height * 0.30 - topInset)
+                      .clamp(0.0, constraints.maxHeight * 0.5)
+                      .toDouble()
+                  : (constraints.maxHeight * 0.20)
+                      .clamp(72.0, 132.0)
+                      .toDouble();
+
+              return Stack(
+                children: [
+                  const Positioned.fill(
+                    child: IgnorePointer(child: DashboardDecorations()),
+                  ),
+                  Positioned(
+                    top: optionsTop,
+                    left: 0,
+                    right: 0,
+                    child: DashboardOptions(
+                      isSoundOn: isSoundOn,
+                      onFunGamesTap: openFunGames,
+                    ),
+                  ),
+                  Positioned.fill(
+                    child: DashboardHeader(
+                      isSoundOn: isSoundOn,
+                      onSoundToggle: toggleSound,
+                      onProfileTap: openProfile,
+                      onSettingsTap: DevicePermissionService.openSettings,
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),

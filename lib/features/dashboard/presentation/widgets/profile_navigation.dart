@@ -42,13 +42,28 @@ class ProfileNavigation extends StatelessWidget {
           child: Material(
             color: selected == i ? const Color(0xfff2f2f2) : Colors.transparent,
             borderRadius: BorderRadius.circular(7),
-            child: ListTile(
-              dense: true,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(7),
               onTap: () => onSelected(i),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-              leading: Icon(icons[i], color: colors[i], size: 21),
-              title: Text(labels[i], style: const TextStyle(fontSize: 13)),
-              trailing: const Icon(Icons.chevron_right, size: 19),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 8,
+                ),
+                child: Row(
+                  children: [
+                    Icon(icons[i], color: colors[i], size: 21),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        labels[i],
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right, size: 19),
+                  ],
+                ),
+              ),
             ),
           ),
         ),

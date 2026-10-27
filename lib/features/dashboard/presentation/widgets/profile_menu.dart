@@ -2,14 +2,20 @@ import 'package:flutter/material.dart';
 
 class ProfileMenu extends StatefulWidget {
   final bool isSoundOn;
+  final double avatarSize;
+  final bool compact;
   final VoidCallback onSoundToggle;
   final VoidCallback onProfileTap;
+  final VoidCallback onSettingsTap;
 
   const ProfileMenu({
     super.key,
     required this.isSoundOn,
+    required this.avatarSize,
+    required this.compact,
     required this.onSoundToggle,
     required this.onProfileTap,
+    required this.onSettingsTap,
   });
 
   @override
@@ -41,10 +47,16 @@ class _ProfileMenuState extends State<ProfileMenu> {
         children: [
           // PROFILE LOGO
           GestureDetector(
-            onTap: widget.onProfileTap,
+            onTap: () {
+              if (isHovered) {
+                widget.onProfileTap();
+              } else {
+                setState(() => isHovered = true);
+              }
+            },
             child: Container(
-              width: 52,
-              height: 52,
+              width: widget.avatarSize,
+              height: widget.avatarSize,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.white,
@@ -64,7 +76,7 @@ class _ProfileMenuState extends State<ProfileMenu> {
           if (isHovered)
             Container(
               margin: const EdgeInsets.only(top: 5),
-              width: 105,
+              width: widget.compact ? 66 : 105,
 
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -86,9 +98,9 @@ class _ProfileMenuState extends State<ProfileMenu> {
                     onTap: widget.onSoundToggle,
 
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(
+                      padding: EdgeInsets.symmetric(
                         horizontal: 8,
-                        vertical: 6,
+                        vertical: widget.compact ? 2 : 6,
                       ),
 
                       child: Align(
@@ -97,9 +109,9 @@ class _ProfileMenuState extends State<ProfileMenu> {
                         child: Text(
                           widget.isSoundOn ? 'Sound On 🔊' : 'Sound Off 🔇',
 
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Colors.deepPurple,
-                            fontSize: 12,
+                            fontSize: widget.compact ? 8 : 12,
                           ),
                         ),
                       ),
@@ -108,21 +120,19 @@ class _ProfileMenuState extends State<ProfileMenu> {
 
                   // SETTINGS
                   InkWell(
-                    onTap: () {
-                      print('Settings clicked');
-                    },
-
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-
+                    onTap: widget.onSettingsTap,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: widget.compact ? 2 : 6,
+                      ),
                       child: Align(
                         alignment: Alignment.centerLeft,
-
                         child: Text(
                           'Settings',
                           style: TextStyle(
                             color: Colors.deepPurple,
-                            fontSize: 12,
+                            fontSize: widget.compact ? 8 : 12,
                           ),
                         ),
                       ),
@@ -135,15 +145,21 @@ class _ProfileMenuState extends State<ProfileMenu> {
                       print('Logout clicked');
                     },
 
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: widget.compact ? 2 : 6,
+                      ),
 
                       child: Align(
                         alignment: Alignment.centerLeft,
 
                         child: Text(
                           'Logout',
-                          style: TextStyle(color: Colors.red, fontSize: 12),
+                          style: TextStyle(
+                            color: Colors.red,
+                            fontSize: widget.compact ? 8 : 12,
+                          ),
                         ),
                       ),
                     ),

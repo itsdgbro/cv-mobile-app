@@ -6,13 +6,17 @@ class PermissionPage extends StatelessWidget {
     required this.title,
     required this.iconAsset,
     required this.description,
-    required this.onContinue,
+    required this.isRequesting,
+    required this.onRequest,
+    required this.onSkip,
   });
 
   final String title;
   final String iconAsset;
   final String description;
-  final VoidCallback onContinue;
+  final bool isRequesting;
+  final Future<void> Function() onRequest;
+  final VoidCallback onSkip;
 
   @override
   Widget build(BuildContext context) {
@@ -50,9 +54,13 @@ class PermissionPage extends StatelessWidget {
                       style: const TextStyle(fontSize: 14, height: 1.4),
                     ),
                     const SizedBox(height: 22),
-                    _ActionButton(label: 'Continue', onPressed: onContinue),
+                    _ActionButton(
+                      label: 'Allow access',
+                      isLoading: isRequesting,
+                      onPressed: onRequest,
+                    ),
                     TextButton(
-                      onPressed: onContinue,
+                      onPressed: isRequesting ? null : onSkip,
                       child: const Text('Maybe later'),
                     ),
                   ],
@@ -67,23 +75,34 @@ class PermissionPage extends StatelessWidget {
 }
 
 class _ActionButton extends StatelessWidget {
-  const _ActionButton({required this.label, required this.onPressed});
+  const _ActionButton({
+    required this.label,
+    required this.isLoading,
+    required this.onPressed,
+  });
 
   final String label;
-  final VoidCallback onPressed;
+  final bool isLoading;
+  final Future<void> Function() onPressed;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       child: FilledButton(
-        onPressed: onPressed,
+        onPressed: isLoading ? null : onPressed,
         style: FilledButton.styleFrom(
           backgroundColor: const Color(0xFFFF6C5C),
           foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(vertical: 13),
         ),
-        child: Text(label),
+        child: isLoading
+            ? const SizedBox(
+                height: 20,
+                width: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Text(label),
       ),
     );
   }

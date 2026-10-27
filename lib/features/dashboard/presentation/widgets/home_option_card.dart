@@ -20,56 +20,58 @@ class HomeOptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compact = width < 170;
+    final cornerRadius = compact ? 16.0 : 20.0;
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(cornerRadius),
         child: Container(
-        width: width,
-        height: height,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: isSelected ? Colors.orange : Colors.black,
-            width: isSelected ? 3 : 1,
-          ),
-          boxShadow: const [
-            BoxShadow(
-              color: Colors.black26,
-              offset: Offset(2, 3),
-              blurRadius: 3,
+          width: width,
+          height: height,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(cornerRadius),
+            border: Border.all(
+              color: isSelected ? Colors.orange : Colors.black,
+              width: isSelected ? (compact ? 2 : 3) : 1,
             ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              flex: 5,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 10, right: 2),
-                child: Text(
-                  title,
-                  style: TextStyle(
-                    color: const Color(0xff542185),
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    height: 0.95,
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black26,
+                offset: Offset(2, 3),
+                blurRadius: 3,
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                flex: 6,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 10, right: 2),
+                  child: Text(
+                    title,
+                    style: TextStyle(
+                      color: Color(0xff542185),
+                      fontSize: compact ? 12 : 16,
+                      fontWeight: FontWeight.bold,
+                      height: 0.95,
+                    ),
                   ),
                 ),
               ),
-            ),
-
-            Expanded(
-              flex: 5,
-              child: Padding(
-                padding: const EdgeInsets.all(5),
-                child: Image.asset(imagePath, fit: BoxFit.contain),
+              Expanded(
+                flex: 4,
+                child: Padding(
+                  padding: const EdgeInsets.all(5),
+                  child: Image.asset(imagePath, fit: BoxFit.contain),
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
         ),
       ),
     );
