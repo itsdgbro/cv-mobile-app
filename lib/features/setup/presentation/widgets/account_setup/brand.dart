@@ -5,9 +5,12 @@ class Brand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        children: [
-          Image.asset('assets/images/ChimpVine.png', width: 116),
-          const SizedBox(height: 18),
-        ],
-      );
+    children: [
+      ColorFiltered(
+        colorFilter: const ColorFilter.mode(Color(0xff6535ff), BlendMode.srcIn),
+        child: Image.asset('assets/images/CV-Logo.png', width: 138),
+      ),
+      const SizedBox(height: 14),
+    ],
+  );
 }

@@ -78,12 +78,22 @@ class _Subjects extends StatelessWidget {
               ],
             ],
           )
-        : GridView.count(
-            crossAxisCount: 2,
-            crossAxisSpacing: 14,
-            mainAxisSpacing: 14,
-            childAspectRatio: 1.7,
-            children: tiles,
+        : LayoutBuilder(
+            builder: (context, constraints) {
+              final tileWidth = (constraints.maxWidth - 14) / 2;
+              return Wrap(
+                spacing: 14,
+                runSpacing: 14,
+                children: [
+                  for (final tile in tiles)
+                    SizedBox(
+                      width: tileWidth,
+                      height: tileWidth / 1.7,
+                      child: tile,
+                    ),
+                ],
+              );
+            },
           );
   }
 }
@@ -99,34 +109,44 @@ class _Levels extends StatelessWidget {
   final ValueChanged<int> onSelect;
 
   @override
-  Widget build(BuildContext context) => GridView.count(
-    crossAxisCount: wide ? 4 : 3,
-    crossAxisSpacing: wide ? 18 : 10,
-    mainAxisSpacing: wide ? 6 : 10,
-    childAspectRatio: wide ? 1.35 : 1,
-    children: List.generate(
-      7,
-      (level) => Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: () => onSelect(level),
-          child: Container(
-            decoration: BoxDecoration(
-              border: selected == level
-                  ? Border.all(color: Colors.white, width: 2)
-                  : null,
-              borderRadius: BorderRadius.circular(16),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final columns = wide ? 4 : 3;
+      final gap = wide ? 18.0 : 10.0;
+      final aspectRatio = wide ? 1.35 : 1.0;
+      final tileWidth = (constraints.maxWidth - gap * (columns - 1)) / columns;
+      return Wrap(
+        spacing: gap,
+        runSpacing: gap,
+        children: [
+          for (var level = 0; level < 7; level++)
+            SizedBox(
+              width: tileWidth,
+              height: tileWidth / aspectRatio,
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: () => onSelect(level),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: selected == level
+                          ? Border.all(color: Colors.white, width: 2)
+                          : null,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    padding: const EdgeInsets.all(2),
+                    child: Image.asset(
+                      'assets/images/level$level.png',
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+              ),
             ),
-            padding: const EdgeInsets.all(2),
-            child: Image.asset(
-              'assets/images/level$level.png',
-              fit: BoxFit.contain,
-            ),
-          ),
-        ),
-      ),
-    ),
+        ],
+      );
+    },
   );
 }
 
@@ -136,26 +156,36 @@ class _Games extends StatelessWidget {
   final ValueChanged<String> onSelect;
 
   @override
-  Widget build(BuildContext context) => GridView.builder(
-    itemCount: 4,
-    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-      crossAxisCount: wide ? 4 : 2,
-      crossAxisSpacing: 10,
-      mainAxisSpacing: 10,
-      childAspectRatio: wide ? 1.7 : 1.45,
-    ),
-    itemBuilder: (context, i) => Material(
-      color: Colors.white,
-      child: InkWell(
-        onTap: () => onSelect(GameSelectionData.games[i]),
-        child: Padding(
-          padding: const EdgeInsets.all(4),
-          child: Image.asset(
-            GameSelectionData.gameImages[i],
-            fit: BoxFit.contain,
-          ),
-        ),
-      ),
-    ),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final columns = wide ? 4 : 2;
+      const gap = 10.0;
+      final aspectRatio = wide ? 1.7 : 1.45;
+      final tileWidth = (constraints.maxWidth - gap * (columns - 1)) / columns;
+      return Wrap(
+        spacing: gap,
+        runSpacing: gap,
+        children: [
+          for (var i = 0; i < 4; i++)
+            SizedBox(
+              width: tileWidth,
+              height: tileWidth / aspectRatio,
+              child: Material(
+                color: Colors.white,
+                child: InkWell(
+                  onTap: () => onSelect(GameSelectionData.games[i]),
+                  child: Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: Image.asset(
+                      GameSelectionData.gameImages[i],
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      );
+    },
   );
 }

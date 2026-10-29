@@ -7,11 +7,15 @@ class SetupCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
+        color: Colors.white,
         elevation: 12,
         shadowColor: Colors.black45,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: const BorderSide(color: Colors.black, width: 1),
+        ),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 22, 24, 20),
+          padding: const EdgeInsets.fromLTRB(22, 16, 22, 16),
           child: child,
         ),
       );

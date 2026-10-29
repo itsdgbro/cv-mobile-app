@@ -15,59 +15,97 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final wide = MediaQuery.sizeOf(context).width >= 700;
+    final size = MediaQuery.sizeOf(context);
+    final wide = size.width >= 700;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage('assets/images/background3.png'),
             fit: BoxFit.cover,
+            colorFilter: ColorFilter.mode(
+              Color(0x66ffffff),
+              BlendMode.srcATop,
+            ),
           ),
         ),
         child: SafeArea(
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 8,
-                ),
+                padding: EdgeInsets.fromLTRB(wide ? 22 : 8, 8, 18, 12),
                 child: Row(
                   children: [
-                    IconButton(
-                      onPressed: () => Navigator.pop(context),
-                      icon: const Icon(Icons.arrow_back, color: Colors.white),
-                    ),
-                    const Spacer(),
-                    Image.asset('assets/images/chimpvine_logo.png', width: 165),
-                    const Spacer(),
-                    const CircleAvatar(
-                      backgroundImage: AssetImage('assets/images/profile.png'),
-                      radius: 23,
+                    if (!wide)
+                      IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        icon: const Icon(Icons.arrow_back, color: Colors.white),
+                      ),
+                    Expanded(
+                      child: SizedBox(
+                        height: wide ? 68 : 48,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Image.asset(
+                              'assets/images/ChimpVineLogo.png',
+                              width: wide
+                                  ? (size.width - 500)
+                                        .clamp(200, 290)
+                                        .toDouble()
+                                  : 160,
+                              height: wide ? 68 : 48,
+                              fit: BoxFit.contain,
+                            ),
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      maxWidth: wide ? 130 : 112,
+                                    ),
+                                    child: Text(
+                                      'Welcome Back,\nBishal Kumar Shrestha',
+                                      textAlign: TextAlign.right,
+                                      style: TextStyle(
+                                        color: Colors.white.withValues(
+                                          alpha: .98,
+                                        ),
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: wide ? 15 : 11,
+                                        height: 1.1,
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(width: wide ? 10 : 8),
+                                  CircleAvatar(
+                                    backgroundImage: const AssetImage(
+                                      'assets/images/profile.png',
+                                    ),
+                                    radius: wide ? 24 : 22,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: Text(
-                  'Welcome Back, Bishal Kumar Shrestha',
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: .95),
-                    fontWeight: FontWeight.w600,
-                  ),
                 ),
               ),
               Expanded(
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(
-                      maxWidth: 900,
-                      maxHeight: 650,
+                      maxWidth: 760,
+                      maxHeight: 450,
                     ),
                     child: Container(
-                      margin: const EdgeInsets.all(16),
-                      padding: const EdgeInsets.all(10),
+                      margin: EdgeInsets.fromLTRB(wide ? 4 : 12, 4, 12, 18),
+                      padding: EdgeInsets.all(wide ? 12 : 8),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(22),
@@ -87,21 +125,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ? Row(
                               children: [
                                 SizedBox(
-                                  width: 205,
-                                  child: SingleChildScrollView(
-                                    child: ProfileNavigation(
-                                      selected: section,
-                                      onSelected: _select,
-                                    ),
+                                  width: 258,
+                                  child: ProfileNavigation(
+                                    selected: section,
+                                    onSelected: _select,
                                   ),
                                 ),
-                                const VerticalDivider(width: 18),
+                                const VerticalDivider(
+                                  width: 30,
+                                  thickness: 1,
+                                  color: Color(0xffdddddd),
+                                ),
                                 Expanded(
-                                  child: SingleChildScrollView(
-                                    padding: const EdgeInsets.all(12),
-                                    child: ProfileDetails(
-                                      section: section,
-                                      onPassword: () => _openSection(6),
+                                  child: Padding(
+                                    padding: const EdgeInsets.fromLTRB(
+                                      12,
+                                      8,
+                                      10,
+                                      8,
+                                    ),
+                                    child: SingleChildScrollView(
+                                      child: ProfileDetails(
+                                        section: section,
+                                        onPassword: () => _openSection(6),
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -110,36 +157,64 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           : Column(
                               children: [
                                 SizedBox(
-                                  height: 53,
-                                  child: ListView(
-                                    scrollDirection: Axis.horizontal,
-                                    children: [
-                                      for (
-                                        var i = 0;
-                                        i < ProfileNavigation.labels.length;
-                                        i++
-                                      )
-                                        TextButton(
-                                          onPressed: () => _select(i),
-                                          child: Text(
-                                            ProfileNavigation.labels[i],
-                                            style: TextStyle(
-                                              color: section == i
-                                                  ? const Color(0xff934bd8)
-                                                  : Colors.black87,
+                                  height: 104,
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 4,
+                                    ),
+                                    child: Wrap(
+                                      alignment: WrapAlignment.center,
+                                      runAlignment: WrapAlignment.center,
+                                      spacing: 4,
+                                      runSpacing: 0,
+                                      children: [
+                                        for (
+                                          var i = 0;
+                                          i < ProfileNavigation.labels.length;
+                                          i++
+                                        )
+                                          SizedBox(
+                                            width:
+                                                (MediaQuery.sizeOf(
+                                                      context,
+                                                    ).width -
+                                                    48) /
+                                                3,
+                                            child: TextButton(
+                                              onPressed: () => _select(i),
+                                              style: TextButton.styleFrom(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: 4,
+                                                    ),
+                                                visualDensity:
+                                                    VisualDensity.compact,
+                                              ),
+                                              child: Text(
+                                                ProfileNavigation.labels[i],
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyle(
+                                                  color: section == i
+                                                      ? const Color(0xff934bd8)
+                                                      : Colors.black87,
+                                                ),
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                 ),
                                 const Divider(height: 1),
                                 Expanded(
-                                  child: SingleChildScrollView(
+                                  child: Padding(
                                     padding: const EdgeInsets.all(12),
-                                    child: ProfileDetails(
-                                      section: section,
-                                      onPassword: () => _openSection(6),
+                                    child: SingleChildScrollView(
+                                      child: ProfileDetails(
+                                        section: section,
+                                        onPassword: () => _openSection(6),
+                                      ),
                                     ),
                                   ),
                                 ),

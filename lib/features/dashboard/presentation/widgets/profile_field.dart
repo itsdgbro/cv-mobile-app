@@ -19,10 +19,10 @@ class ProfileField extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(
-            width: 84,
+            width: 118,
             child: Text(
               label,
-              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
             ),
           ),
           Expanded(
@@ -37,7 +37,7 @@ class ProfileField extends StatelessWidget {
                     child: Text(
                       value,
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

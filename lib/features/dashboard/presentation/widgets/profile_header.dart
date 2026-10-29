@@ -13,7 +13,7 @@ class ProfileHeader extends StatelessWidget {
           tooltip: 'Back',
         ),
         const Spacer(),
-        Image.asset('assets/images/chimpvine_logo.png', width: 170),
+        Image.asset('assets/images/chimpvine_brand.png', width: 170),
         const Spacer(),
         const SizedBox(width: 48),
       ],

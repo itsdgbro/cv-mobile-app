@@ -38,7 +38,7 @@ class ProfileNavigation extends StatelessWidget {
     children: [
       for (var i = 0; i < labels.length; i++)
         Padding(
-          padding: const EdgeInsets.only(bottom: 4),
+          padding: const EdgeInsets.only(bottom: 2),
           child: Material(
             color: selected == i ? const Color(0xfff2f2f2) : Colors.transparent,
             borderRadius: BorderRadius.circular(7),
@@ -47,20 +47,23 @@ class ProfileNavigation extends StatelessWidget {
               onTap: () => onSelected(i),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 8,
+                  horizontal: 10,
+                  vertical: 5,
                 ),
                 child: Row(
                   children: [
-                    Icon(icons[i], color: colors[i], size: 21),
-                    const SizedBox(width: 12),
+                    Icon(icons[i], color: colors[i], size: 24),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         labels[i],
-                        style: const TextStyle(fontSize: 13),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
-                    const Icon(Icons.chevron_right, size: 19),
+                    const Icon(Icons.chevron_right, size: 22),
                   ],
                 ),
               ),

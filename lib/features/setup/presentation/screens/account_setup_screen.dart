@@ -44,30 +44,38 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
           Image.asset('assets/images/fantasyscene.png', fit: BoxFit.cover),
           ColoredBox(color: Colors.indigo.withValues(alpha: 0.22)),
           SafeArea(
-            child: Center(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(24),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 420),
-                  child: SetupCard(
-                    child: switch (_step) {
-                      _AccountStep.gender => GenderStep(
-                        selected: _gender,
-                        onSelect: (value) => setState(() => _gender = value),
-                        onContinue: _next,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final compactHeight = constraints.maxHeight < 520;
+                return Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(compactHeight ? 12 : 24),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: 480,
+                        maxHeight: constraints.maxHeight - (compactHeight ? 24 : 48),
                       ),
-                      _AccountStep.country => CountryStep(
-                        selected: _country,
-                        onSelect: (value) => setState(() => _country = value),
-                        onContinue: _next,
+                      child: SetupCard(
+                        child: switch (_step) {
+                          _AccountStep.gender => GenderStep(
+                            selected: _gender,
+                            onSelect: (value) => setState(() => _gender = value),
+                            onContinue: _next,
+                          ),
+                          _AccountStep.country => CountryStep(
+                            selected: _country,
+                            onSelect: (value) => setState(() => _country = value),
+                            onContinue: _next,
+                          ),
+                          _AccountStep.account => AccountStepView(
+                            onContinue: _finish,
+                          ),
+                        },
                       ),
-                      _AccountStep.account => AccountStepView(
-                        onContinue: _finish,
-                      ),
-                    },
+                    ),
                   ),
-                ),
-              ),
+                );
+              },
             ),
           ),
         ],

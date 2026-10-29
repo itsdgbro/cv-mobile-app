@@ -17,7 +17,33 @@ class CountryStep extends StatelessWidget {
           const Brand(),
           const Text('Choose Your Country', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
           const SizedBox(height: 16),
-          ..._countries.map((country) => RadioListTile<String>(contentPadding: EdgeInsets.zero, dense: true, value: country.$2, groupValue: selected, activeColor: const Color(0xffff6945), onChanged: (value) => onSelect(value!), title: Text('${country.$1}  ${country.$2}', style: const TextStyle(fontSize: 14)))),
+          LayoutBuilder(
+            builder: (context, constraints) => Wrap(
+              spacing: 8,
+              runSpacing: 2,
+              children: [
+                for (final country in _countries)
+                  SizedBox(
+                    width: (constraints.maxWidth - 8) / 2,
+                    child: RadioListTile<String>(
+                      contentPadding: EdgeInsets.zero,
+                      dense: true,
+                      visualDensity: VisualDensity.compact,
+                      value: country.$2,
+                      groupValue: selected,
+                      activeColor: const Color(0xffff6945),
+                      onChanged: (value) => onSelect(value!),
+                      title: Text(
+                        '${country.$1}  ${country.$2}',
+                        style: const TextStyle(fontSize: 12),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
           const SizedBox(height: 12),
           ContinueButton(enabled: selected != null, onPressed: onContinue),
         ],

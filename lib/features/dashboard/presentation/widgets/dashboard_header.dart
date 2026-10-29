@@ -33,7 +33,7 @@ class DashboardHeader extends StatelessWidget {
               left: compact ? 20 : 25,
               top: 8,
               child: Image.asset(
-                'assets/images/chimpvine_logo.png',
+                'assets/images/chimpvine_brand.png',
                 width: logoWidth,
               ),
             ),

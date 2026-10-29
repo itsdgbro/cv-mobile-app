@@ -74,10 +74,10 @@ class _ProfileDetailsState extends State<ProfileDetails> {
   Widget _profile() => Column(
     children: [
       const CircleAvatar(
-        radius: 34,
+        radius: 43,
         backgroundImage: AssetImage('assets/images/profile.png'),
       ),
-      const SizedBox(height: 10),
+      const SizedBox(height: 8),
       const ProfileField(label: 'Full Name', value: 'BISHAL KUMAR SHRESTHA'),
       const ProfileField(
         label: 'Mobile Number',
@@ -94,10 +94,35 @@ class _ProfileDetailsState extends State<ProfileDetails> {
         value: 'Nepal',
         suffix: Icons.keyboard_arrow_down,
       ),
-      const SizedBox(height: 12),
-      FilledButton(
-        onPressed: () => _message('Profile saved'),
-        child: const Text('Save Changes'),
+      const SizedBox(height: 8),
+      Row(
+        children: [
+          FilledButton(
+            onPressed: () => _message('Profile saved'),
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xffff653d),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(7),
+              ),
+            ),
+            child: const Text('Save Changes'),
+          ),
+          const Spacer(),
+          FilledButton(
+            onPressed: () => _message('Changes canceled'),
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xfff34a53),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 9),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(7),
+              ),
+            ),
+            child: const Text('Cancel'),
+          ),
+        ],
       ),
     ],
   );

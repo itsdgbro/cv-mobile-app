@@ -14,7 +14,7 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Image.asset('assets/images/ChimpVine.png', width: 130),
+                Image.asset('assets/images/chimpvine_brand.png', width: 130),
                 const SizedBox(height: 20),
                 const Text(
                   'Your adventure begins!',

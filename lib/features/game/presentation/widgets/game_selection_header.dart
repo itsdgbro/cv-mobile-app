@@ -34,7 +34,7 @@ class GameSelectionHeader extends StatelessWidget {
           const Spacer(),
           if (showLogo)
             Image.asset(
-              'assets/images/chimpvine_logo.png',
+              'assets/images/chimpvine_brand.png',
               width: 116,
               height: 35,
               fit: BoxFit.contain,
