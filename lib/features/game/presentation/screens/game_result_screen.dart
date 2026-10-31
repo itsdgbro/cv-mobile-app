@@ -24,9 +24,12 @@ class _GameResultScreenState extends State<GameResultScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final landscape = size.width > size.height;
-    final panelWidth = (landscape ? size.height * .53 : size.width * .72)
-        .clamp(168.0, 300.0);
-    final panelHeight = landscape ? 198.0 : 220.0;
+    final scale = (size.width / 360).clamp(0.65, 1.0).toDouble().clamp(
+      0.65,
+      (size.height / 480).clamp(0.65, 1.0),
+    ).toDouble();
+    const panelWidth = 300.0;
+    const panelHeight = 345.0;
     final accent = failed ? const Color(0xfffb3e48) : const Color(0xff9d39e8);
 
     return Scaffold(
@@ -41,23 +44,12 @@ class _GameResultScreenState extends State<GameResultScreen> {
             child: Align(
               alignment: Alignment.topLeft,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton(
-                      tooltip: 'Back',
-                      onPressed: () => Navigator.of(context).maybePop(),
-                      icon: const Icon(
-                        Icons.arrow_back_rounded,
-                        color: Colors.white,
-                      ),
-                    ),
-                    Image.asset(
-                      'assets/images/chimpvine_brand.png',
-                      width: 132,
-                    ),
-                  ],
+                padding: const EdgeInsets.fromLTRB(12, 6, 0, 0),
+                child: Image.asset(
+                  'assets/images/ChimpVineLogo.png',
+                  width: 132,
+                  height: 34,
+                  fit: BoxFit.contain,
                 ),
               ),
             ),
@@ -88,15 +80,21 @@ class _GameResultScreenState extends State<GameResultScreen> {
               ),
             ),
           ),
-          GameResultCard(
-            panelWidth: panelWidth,
-            panelHeight: panelHeight,
-            accent: accent,
-            level: widget.level,
-            failed: failed,
-            onAction: () => failed
-                ? setState(() => failed = false)
-                : Navigator.pop(context),
+          Transform.translate(
+            offset: const Offset(0, 10),
+            child: Transform.scale(
+              scale: scale,
+              child: GameResultCard(
+                panelWidth: panelWidth,
+                panelHeight: panelHeight,
+                accent: accent,
+                level: widget.level,
+                failed: failed,
+                onAction: () => failed
+                    ? setState(() => failed = false)
+                    : Navigator.pop(context),
+              ),
+            ),
           ),
         ],
       ),

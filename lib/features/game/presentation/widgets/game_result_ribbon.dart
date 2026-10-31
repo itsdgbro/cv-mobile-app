@@ -13,24 +13,24 @@ class GameResultRibbon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: 42,
+    height: 90,
     child: Stack(
       alignment: Alignment.center,
       children: [
         Positioned(
           left: 0,
           right: 0,
-          top: 8,
+          top: 22,
           child: CustomPaint(
             painter: _RibbonTailPainter(color),
-            child: const SizedBox(height: 32),
+            child: const SizedBox(height: 68),
           ),
         ),
         Positioned(
-          left: 18,
-          right: 18,
+          left: 35,
+          right: 35,
           top: 0,
-          bottom: 7,
+          bottom: 22,
           child: Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -48,7 +48,7 @@ class GameResultRibbon extends StatelessWidget {
                   'LEVEL ${level + 1}',
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 7,
+                    fontSize: 12,
                     height: 1,
                     fontWeight: FontWeight.w900,
                   ),
@@ -57,7 +57,7 @@ class GameResultRibbon extends StatelessWidget {
                   failed ? 'FAILED !' : 'COMPLETE',
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: 22,
                     height: 1.05,
                     fontWeight: FontWeight.w900,
                     shadows: [Shadow(color: Colors.black26, blurRadius: 1)],

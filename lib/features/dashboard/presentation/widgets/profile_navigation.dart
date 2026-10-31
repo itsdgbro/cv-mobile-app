@@ -52,13 +52,13 @@ class ProfileNavigation extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(icons[i], color: colors[i], size: 24),
+                    Icon(icons[i], color: colors[i], size: 20),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         labels[i],
                         style: const TextStyle(
-                          fontSize: 14,
+                          fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),
                       ),

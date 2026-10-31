@@ -1,6 +1,9 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import '../widgets/profile_navigation.dart';
 import '../widgets/profile_details.dart';
+import '../widgets/dashboard_decorations.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, this.initialSection = 0});
@@ -19,24 +22,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final wide = size.width >= 700;
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('assets/images/background3.png'),
-            fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(
-              Color(0x66ffffff),
-              BlendMode.srcATop,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            ImageFiltered(
+              imageFilter: ui.ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5),
+              child: Image.asset(
+                'assets/images/background3.png',
+                fit: BoxFit.cover,
+              ),
             ),
-          ),
-        ),
-        child: SafeArea(
-          child: Column(
+            const IgnorePointer(child: DashboardDecorations()),
+            SafeArea(
+              child: Column(
             children: [
               Padding(
                 padding: EdgeInsets.fromLTRB(wide ? 22 : 8, 8, 18, 12),
                 child: Row(
                   children: [
-                    if (!wide)
+                    if (wide)
+                      IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        icon: const Icon(Icons.menu, color: Color(0xffff8f32)),
+                      )
+                    else
                       IconButton(
                         onPressed: () => Navigator.pop(context),
                         icon: const Icon(Icons.arrow_back, color: Colors.white),
@@ -100,8 +109,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(
-                      maxWidth: 760,
-                      maxHeight: 450,
+                      maxWidth: 500,
+                      maxHeight: 270,
                     ),
                     child: Container(
                       margin: EdgeInsets.fromLTRB(wide ? 4 : 12, 4, 12, 18),
@@ -125,14 +134,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ? Row(
                               children: [
                                 SizedBox(
-                                  width: 258,
-                                  child: ProfileNavigation(
-                                    selected: section,
-                                    onSelected: _select,
+                                  width: 170,
+                                  child: SingleChildScrollView(
+                                    child: ProfileNavigation(
+                                      selected: section,
+                                      onSelected: _select,
+                                    ),
                                   ),
                                 ),
                                 const VerticalDivider(
-                                  width: 30,
+                                  width: 22,
                                   thickness: 1,
                                   color: Color(0xffdddddd),
                                 ),
@@ -225,7 +236,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ),
             ],
-          ),
+              ),
+            ),
+          ],
         ),
       ),
     );

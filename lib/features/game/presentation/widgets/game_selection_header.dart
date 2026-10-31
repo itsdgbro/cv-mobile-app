@@ -31,12 +31,11 @@ class GameSelectionHeader extends StatelessWidget {
             ),
             tooltip: onBack == null ? 'Menu' : 'Back',
           ),
-          const Spacer(),
           if (showLogo)
             Image.asset(
-              'assets/images/chimpvine_brand.png',
-              width: 116,
-              height: 35,
+              'assets/images/ChimpVineLogo.png',
+              width: 126,
+              height: 38,
               fit: BoxFit.contain,
             ),
           const Spacer(),

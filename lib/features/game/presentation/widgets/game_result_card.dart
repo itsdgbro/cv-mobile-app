@@ -44,7 +44,7 @@ class GameResultCard extends StatelessWidget {
                         ],
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.fromLTRB(8, 30, 8, 4),
+                        padding: const EdgeInsets.fromLTRB(8, 93, 8, 8),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -56,44 +56,44 @@ class GameResultCard extends StatelessWidget {
                                     style: TextStyle(
                                       color: accent.withValues(alpha: .55),
                                       fontWeight: FontWeight.bold,
-                                      fontSize: 10,
+                                      fontSize: 18,
                                     ),
                                   ),
-                                  const SizedBox(height: 2),
+                                  const SizedBox(height: 8),
                                   Container(
-                                    width: 88,
-                                    height: 21,
+                                    width: 162,
+                                    height: 38,
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
                                       color: const Color(0xffc9a9fa),
-                                      borderRadius: BorderRadius.circular(14),
+                                      borderRadius: BorderRadius.circular(22),
                                     ),
                                     child: Text(
                                       failed ? '0' : '100',
                                       style: const TextStyle(
                                         color: Color(0xff8139d7),
                                         fontWeight: FontWeight.w900,
-                                        fontSize: 15,
+                                        fontSize: 24,
                                       ),
                                     ),
                                   ),
-                                  const SizedBox(height: 4),
+                                  const SizedBox(height: 18),
                                   Text(
                                     'REWARD',
                                     style: TextStyle(
                                       color: accent.withValues(alpha: .55),
-                                      fontSize: 9,
+                                      fontSize: 18,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                  const SizedBox(height: 1),
+                                  const SizedBox(height: 3),
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Image.asset(
                                         'assets/images/coin_img.png',
-                                        width: 25,
-                                        height: 19,
+                                        width: 42,
+                                        height: 34,
                                       ),
                                       const SizedBox(width: 3),
                                       Text(
@@ -101,17 +101,17 @@ class GameResultCard extends StatelessWidget {
                                         style: const TextStyle(
                                           color: Color(0xff2384ec),
                                           fontWeight: FontWeight.w900,
-                                          fontSize: 13,
+                                        fontSize: 22,
                                         ),
                                       ),
                                     ],
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 6),
+                              const SizedBox(height: 16),
                               SizedBox(
-                                width: 120,
-                                height: 44,
+                                width: 112,
+                                height: 46,
                                 child: FilledButton(
                                   style: FilledButton.styleFrom(
                                     backgroundColor: const Color(0xff56df00),
@@ -122,9 +122,9 @@ class GameResultCard extends StatelessWidget {
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 22,
                                     ),
-                                    minimumSize: const Size(120, 44),
+                                    minimumSize: const Size(112, 46),
                                     textStyle: const TextStyle(
-                                      fontSize: 14,
+                                      fontSize: 18,
                                       fontWeight: FontWeight.w900,
                                     ),
                                   ),
@@ -138,24 +138,24 @@ class GameResultCard extends StatelessWidget {
                     ),
                   ),
                   Positioned(
-                    top: 0,
-                    child: Image.asset(
-                      failed
-                          ? 'assets/images/star_ing (1).png'
-                          : 'assets/images/star_ing.png',
-                      width: 96,
-                      height: 48,
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                  Positioned(
-                    top: 28,
-                    left: 8,
-                    right: 8,
+                    top: 18,
+                    left: 20,
+                    right: 20,
                     child: GameResultRibbon(
                       color: accent,
                       level: level,
                       failed: failed,
+                    ),
+                  ),
+                  Positioned(
+                    top: -42,
+                    child: Image.asset(
+                      failed
+                          ? 'assets/images/star_ing (1).png'
+                          : 'assets/images/star_ing.png',
+                      width: 150,
+                      height: 82,
+                      fit: BoxFit.contain,
                     ),
                   ),
                 ],

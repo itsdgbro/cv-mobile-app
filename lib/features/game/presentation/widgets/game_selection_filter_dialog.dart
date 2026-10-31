@@ -23,6 +23,7 @@ class _GameSelectionFilterDialogState extends State<GameSelectionFilterDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
+    scrollable: true,
     title: Row(
       children: [
         const Expanded(child: Text('Filter games')),

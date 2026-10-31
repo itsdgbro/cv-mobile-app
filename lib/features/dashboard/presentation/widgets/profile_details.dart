@@ -73,11 +73,34 @@ class _ProfileDetailsState extends State<ProfileDetails> {
 
   Widget _profile() => Column(
     children: [
-      const CircleAvatar(
-        radius: 43,
-        backgroundImage: AssetImage('assets/images/profile.png'),
+      Stack(
+        clipBehavior: Clip.none,
+        children: [
+          const CircleAvatar(
+            radius: 29,
+            backgroundColor: Colors.white,
+            child: CircleAvatar(
+              radius: 26,
+              backgroundImage: AssetImage('assets/images/profile.png'),
+            ),
+          ),
+          Positioned(
+            right: -1,
+            bottom: -1,
+            child: Container(
+              width: 15,
+              height: 15,
+              decoration: BoxDecoration(
+                color: const Color(0xff934bd8),
+                borderRadius: BorderRadius.circular(4),
+                border: Border.all(color: Colors.white, width: 1),
+              ),
+              child: const Icon(Icons.edit, color: Colors.white, size: 9),
+            ),
+          ),
+        ],
       ),
-      const SizedBox(height: 8),
+      const SizedBox(height: 4),
       const ProfileField(label: 'Full Name', value: 'BISHAL KUMAR SHRESTHA'),
       const ProfileField(
         label: 'Mobile Number',
