@@ -1,5 +1,5 @@
-import 'package:chimpvine_mobile_app/device_permission_service.dart';
 import 'package:chimpvine_mobile_app/features/dashboard/presentation/screens/profile_screen.dart';
+import 'package:chimpvine_mobile_app/features/dashboard/presentation/screens/settings_screen.dart';
 import 'package:chimpvine_mobile_app/features/dashboard/presentation/widgets/dashboard_decorations.dart';
 import 'package:chimpvine_mobile_app/features/dashboard/presentation/widgets/dashboard_header.dart';
 import 'package:chimpvine_mobile_app/features/dashboard/presentation/widgets/dashboard_options.dart';
@@ -28,6 +28,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
     Navigator.of(
       context,
     ).push(MaterialPageRoute(builder: (_) => const ProfileScreen()));
+  }
+
+  void openSettings() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => SettingsScreen(
+          isSoundOn: isSoundOn,
+          onSoundToggle: toggleSound,
+        ),
+      ),
+    );
   }
 
   void openFunGames() {
@@ -72,11 +83,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                   Positioned(
                     top: optionsTop,
+                    bottom: 82,
                     left: 0,
                     right: 0,
-                    child: DashboardOptions(
-                      isSoundOn: isSoundOn,
-                      onFunGamesTap: openFunGames,
+                    child: SingleChildScrollView(
+                      child: DashboardOptions(
+                        isSoundOn: isSoundOn,
+                        onFunGamesTap: openFunGames,
+                      ),
                     ),
                   ),
                   Positioned.fill(
@@ -84,7 +98,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       isSoundOn: isSoundOn,
                       onSoundToggle: toggleSound,
                       onProfileTap: openProfile,
-                      onSettingsTap: DevicePermissionService.openSettings,
+                      onSettingsTap: openSettings,
                     ),
                   ),
                 ],

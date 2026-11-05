@@ -7,12 +7,9 @@ class DashboardDecorations extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final champWidth = (constraints.maxWidth * 0.11)
-            .clamp(70.0, 145.0)
-            .toDouble();
-        final familyWidth = (constraints.maxWidth * 0.23)
-            .clamp(140.0, 220.0)
-            .toDouble();
+        final landscape = constraints.maxWidth > constraints.maxHeight;
+        final champWidth = landscape ? 58.0 : 86.0;
+        final familyWidth = landscape ? 88.0 : 135.0;
 
         return Stack(
           children: [

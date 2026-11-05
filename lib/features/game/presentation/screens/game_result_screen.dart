@@ -24,6 +24,7 @@ class _GameResultScreenState extends State<GameResultScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final landscape = size.width > size.height;
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
     final scale = (size.width / 360).clamp(0.65, 1.0).toDouble().clamp(
       0.65,
       (size.height / 480).clamp(0.65, 1.0),
@@ -55,28 +56,22 @@ class _GameResultScreenState extends State<GameResultScreen> {
             ),
           ),
           Positioned(
-            left: 2,
-            bottom: 0,
+            left: 20,
+            bottom: bottomInset,
             child: IgnorePointer(
               child: Image.asset(
                 'assets/images/champ.png',
-                width: landscape ? 74 : 92,
-                height: landscape ? 92 : 114,
-                fit: BoxFit.contain,
-                alignment: Alignment.bottomLeft,
+                width: landscape ? 58 : 86,
               ),
             ),
           ),
           Positioned(
             right: 0,
-            bottom: 0,
+            bottom: bottomInset,
             child: IgnorePointer(
               child: Image.asset(
                 'assets/images/family.png',
-                width: landscape ? size.width * .22 : size.width * .36,
-                height: landscape ? size.height * .33 : size.height * .19,
-                fit: BoxFit.contain,
-                alignment: Alignment.bottomRight,
+                width: landscape ? 88 : 135,
               ),
             ),
           ),

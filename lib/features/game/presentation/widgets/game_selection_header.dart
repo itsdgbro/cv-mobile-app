@@ -32,13 +32,18 @@ class GameSelectionHeader extends StatelessWidget {
             tooltip: onBack == null ? 'Menu' : 'Back',
           ),
           if (showLogo)
-            Image.asset(
-              'assets/images/ChimpVineLogo.png',
-              width: 126,
-              height: 38,
-              fit: BoxFit.contain,
-            ),
-          const Spacer(),
+            Expanded(
+              child: Center(
+                child: Image.asset(
+                  'assets/images/ChimpVineLogo.png',
+                  width: 142,
+                  height: 38,
+                  fit: BoxFit.contain,
+                ),
+              ),
+            )
+          else
+            const Spacer(),
           SizedBox(
             height: 36,
             child: FilledButton.icon(

@@ -24,47 +24,57 @@ class _GameSelectionScreenState extends State<GameSelectionScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final wide = size.width > size.height;
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
       body: Stack(
         fit: StackFit.expand,
         children: [
-          const Image(
-            image: AssetImage('assets/images/background3.png'),
+          Image.asset(
+            _page == 1
+                ? 'assets/images/Background5.png'
+                : 'assets/images/background3.png',
             fit: BoxFit.cover,
           ),
-          Positioned(
-            left: 2,
-            bottom: 0,
-            child: IgnorePointer(
-              child: Image.asset(
-                'assets/images/champ.png',
-                width: wide ? 58 : 86,
-                height: wide ? 65 : 94,
+          if (_page != 1) ...[
+            Positioned(
+              left: 20,
+              bottom: bottomInset,
+              child: IgnorePointer(
+                child: Image.asset(
+                  'assets/images/champ.png',
+                  width: wide ? 58 : 86,
+                ),
               ),
             ),
-          ),
-          Positioned(
-            right: 0,
-            bottom: 0,
-            child: IgnorePointer(
-              child: Image.asset(
-                'assets/images/family.png',
-                width: wide ? 88 : 135,
-                height: wide ? 68 : 100,
+            Positioned(
+              right: 0,
+              bottom: bottomInset,
+              child: IgnorePointer(
+                child: Image.asset(
+                  'assets/images/family.png',
+                  width: wide ? 88 : 135,
+                ),
               ),
             ),
-          ),
+          ],
           SafeArea(
             child: Column(
               children: [
                 GameSelectionHeader(
-                  onBack: _page == 0 ? null : () => setState(() => _page--),
+                  onBack: () {
+                    if (_page == 0) {
+                      Navigator.of(context).maybePop();
+                    } else {
+                      setState(() => _page--);
+                    }
+                  },
                   showLogo: _page != 1,
                   onMenu: () => ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('ChimpVine games')),
                   ),
                   onFilter: _showFilters,
                 ),
+                if (_page == 0) const SizedBox(height: 22),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Text(
@@ -77,12 +87,19 @@ class _GameSelectionScreenState extends State<GameSelectionScreen> {
                     style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
-                      fontSize: _page == 1 ? 22 : 14,
+                      fontSize: _page == 1 ? 22 : 18,
+                      shadows: const [
+                        Shadow(
+                          color: Colors.black54,
+                          offset: Offset(1, 1),
+                          blurRadius: 2,
+                        ),
+                      ],
                     ),
                   ),
                 ),
                 Expanded(
-                  child: Padding(
+                  child: SingleChildScrollView(
                     padding: EdgeInsets.fromLTRB(
                       18,
                       _page == 1 && wide ? 4 : 14,

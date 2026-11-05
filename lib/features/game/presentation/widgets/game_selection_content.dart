@@ -47,54 +47,55 @@ class _Subjects extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tiles = List.generate(
-      GameSelectionData.subjects.length,
-      (i) => Material(
-        color: const Color(0xfff1eff2),
-        child: InkWell(
-          onTap: () => onSelect(i),
-          child: Container(
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: selected == i ? const Color(0xffff6348) : Colors.white,
-                width: selected == i ? 2.5 : 1,
-              ),
-            ),
-            child: Text(
-              GameSelectionData.subjects[i],
-              style: const TextStyle(color: Color(0xff454047)),
-            ),
-          ),
-        ),
-      ),
-    );
-    return wide
-        ? Row(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final gap = wide ? 20.0 : 14.0;
+        final tileWidth = wide
+            ? (constraints.maxWidth * .22).clamp(150.0, 200.0).toDouble()
+            : (constraints.maxWidth - gap) / 2;
+        final tileHeight = wide ? tileWidth * .56 : tileWidth / 1.55;
+        return Center(
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            spacing: gap,
+            runSpacing: gap,
             children: [
-              for (var i = 0; i < tiles.length; i++) ...[
-                if (i > 0) const SizedBox(width: 10),
-                Expanded(child: tiles[i]),
-              ],
-            ],
-          )
-        : LayoutBuilder(
-            builder: (context, constraints) {
-              final tileWidth = (constraints.maxWidth - 14) / 2;
-              return Wrap(
-                spacing: 14,
-                runSpacing: 14,
-                children: [
-                  for (final tile in tiles)
-                    SizedBox(
-                      width: tileWidth,
-                      height: tileWidth / 1.7,
-                      child: tile,
+              for (var i = 0; i < GameSelectionData.subjects.length; i++)
+                SizedBox(
+                  width: tileWidth,
+                  height: tileHeight,
+                  child: Material(
+                    color: const Color(0xffe9e9e9),
+                    child: InkWell(
+                      onTap: () => onSelect(i),
+                      child: Container(
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: selected == i
+                                ? const Color(0xffff7043)
+                                : Colors.white,
+                            width: 3,
+                          ),
+                        ),
+                        child: Text(
+                          GameSelectionData.subjects[i],
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Color(0xff454047),
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
                     ),
-                ],
-              );
-            },
-          );
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
   }
 }
 
