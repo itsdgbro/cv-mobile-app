@@ -6,6 +6,7 @@ class GameSelectionHeader extends StatelessWidget {
     required this.onMenu,
     required this.onFilter,
     this.showLogo = true,
+    this.showFilter = true,
     super.key,
   });
 
@@ -13,6 +14,7 @@ class GameSelectionHeader extends StatelessWidget {
   final VoidCallback onMenu;
   final VoidCallback onFilter;
   final bool showLogo;
+  final bool showFilter;
 
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -44,26 +46,27 @@ class GameSelectionHeader extends StatelessWidget {
             )
           else
             const Spacer(),
-          SizedBox(
-            height: 36,
-            child: FilledButton.icon(
-              onPressed: onFilter,
-              icon: const Icon(Icons.tune_rounded, size: 17),
-              label: const Text('Filter'),
-              style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xffff8f32),
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(5),
-                ),
-                textStyle: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
+          if (showFilter)
+            SizedBox(
+              height: 36,
+              child: FilledButton.icon(
+                onPressed: onFilter,
+                icon: const Icon(Icons.tune_rounded, size: 17),
+                label: const Text('Filter'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xffff8f32),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  textStyle: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     ),

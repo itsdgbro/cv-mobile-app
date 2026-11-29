@@ -8,8 +8,8 @@ class DashboardDecorations extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final landscape = constraints.maxWidth > constraints.maxHeight;
-        final champWidth = landscape ? 58.0 : 86.0;
-        final familyWidth = landscape ? 88.0 : 135.0;
+        final champWidth = landscape ? 68.0 : 100.0;
+        final familyWidth = landscape ? 114.0 : 170.0;
 
         return Stack(
           children: [
@@ -19,7 +19,7 @@ class DashboardDecorations extends StatelessWidget {
               child: Image.asset('assets/images/champ.png', width: champWidth),
             ),
             Positioned(
-              right: 0,
+              right: 12,
               bottom: 0,
               child: Image.asset(
                 'assets/images/family.png',

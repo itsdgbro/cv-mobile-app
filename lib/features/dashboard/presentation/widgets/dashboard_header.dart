@@ -35,6 +35,8 @@ class DashboardHeader extends StatelessWidget {
               child: Image.asset(
                 'assets/images/chimpvine_brand.png',
                 width: logoWidth,
+                color: Colors.white,
+                colorBlendMode: BlendMode.srcIn,
               ),
             ),
             Positioned(

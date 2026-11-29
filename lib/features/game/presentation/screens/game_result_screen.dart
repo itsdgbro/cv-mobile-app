@@ -61,17 +61,17 @@ class _GameResultScreenState extends State<GameResultScreen> {
             child: IgnorePointer(
               child: Image.asset(
                 'assets/images/champ.png',
-                width: landscape ? 58 : 86,
+                width: landscape ? 68 : 100,
               ),
             ),
           ),
           Positioned(
-            right: 0,
+            right: 12,
             bottom: bottomInset,
             child: IgnorePointer(
               child: Image.asset(
                 'assets/images/family.png',
-                width: landscape ? 88 : 135,
+                width: landscape ? 114 : 170,
               ),
             ),
           ),

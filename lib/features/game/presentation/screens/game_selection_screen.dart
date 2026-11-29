@@ -25,6 +25,25 @@ class _GameSelectionScreenState extends State<GameSelectionScreen> {
     final size = MediaQuery.sizeOf(context);
     final wide = size.width > size.height;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final selectionContent = GameSelectionContent(
+      page: _page,
+      wide: wide,
+      selectedSubject: _subject,
+      selectedLevel: _level,
+      onSubjectSelected: (subject) => setState(() {
+        _subject = subject;
+        _page = 1;
+      }),
+      onLevelSelected: (level) => setState(() {
+        _level = level;
+        _page = 2;
+      }),
+      onGameSelected: (game) => Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => GameResultScreen(game: game, level: _level),
+        ),
+      ),
+    );
     return Scaffold(
       body: Stack(
         fit: StackFit.expand,
@@ -42,17 +61,17 @@ class _GameSelectionScreenState extends State<GameSelectionScreen> {
               child: IgnorePointer(
                 child: Image.asset(
                   'assets/images/champ.png',
-                  width: wide ? 58 : 86,
+                  width: wide ? 68 : 100,
                 ),
               ),
             ),
             Positioned(
-              right: 0,
+              right: 12,
               bottom: bottomInset,
               child: IgnorePointer(
                 child: Image.asset(
                   'assets/images/family.png',
-                  width: wide ? 88 : 135,
+                  width: wide ? 114 : 170,
                 ),
               ),
             ),
@@ -69,6 +88,7 @@ class _GameSelectionScreenState extends State<GameSelectionScreen> {
                     }
                   },
                   showLogo: _page != 1,
+                  showFilter: _page >= 2,
                   onMenu: () => ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('ChimpVine games')),
                   ),
@@ -99,34 +119,25 @@ class _GameSelectionScreenState extends State<GameSelectionScreen> {
                   ),
                 ),
                 Expanded(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.fromLTRB(
-                      18,
-                      _page == 1 && wide ? 4 : 14,
-                      18,
-                      _page == 1 ? 4 : (wide ? 24 : 72),
-                    ),
-                    child: GameSelectionContent(
-                      page: _page,
-                      wide: wide,
-                      selectedSubject: _subject,
-                      selectedLevel: _level,
-                      onSubjectSelected: (subject) => setState(() {
-                        _subject = subject;
-                        _page = 1;
-                      }),
-                      onLevelSelected: (level) => setState(() {
-                        _level = level;
-                        _page = 2;
-                      }),
-                      onGameSelected: (game) => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              GameResultScreen(game: game, level: _level),
+                  child: _page == 1
+                      ? Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            18,
+                            wide ? 4 : 14,
+                            18,
+                            4,
+                          ),
+                          child: selectionContent,
+                        )
+                      : SingleChildScrollView(
+                          padding: EdgeInsets.fromLTRB(
+                            18,
+                            14,
+                            18,
+                            wide ? 24 : 72,
+                          ),
+                          child: selectionContent,
                         ),
-                      ),
-                    ),
-                  ),
                 ),
                 if (_page != 1)
                   const Padding(

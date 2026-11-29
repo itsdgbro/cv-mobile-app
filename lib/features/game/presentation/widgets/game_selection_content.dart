@@ -115,7 +115,15 @@ class _Levels extends StatelessWidget {
       final columns = wide ? 4 : 3;
       final gap = wide ? 18.0 : 10.0;
       final aspectRatio = wide ? 1.35 : 1.0;
-      final tileWidth = (constraints.maxWidth - gap * (columns - 1)) / columns;
+      final rows = (7 + columns - 1) ~/ columns;
+      final tileWidthByColumns =
+          (constraints.maxWidth - gap * (columns - 1)) / columns;
+      final tileWidthByHeight = constraints.hasBoundedHeight
+          ? (constraints.maxHeight - gap * (rows - 1)) / rows * aspectRatio
+          : double.infinity;
+      final tileWidth = tileWidthByColumns < tileWidthByHeight
+          ? tileWidthByColumns
+          : tileWidthByHeight;
       return Wrap(
         spacing: gap,
         runSpacing: gap,

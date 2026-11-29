@@ -40,16 +40,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 padding: EdgeInsets.fromLTRB(wide ? 22 : 8, 8, 18, 12),
                 child: Row(
                   children: [
-                    if (wide)
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.menu, color: Color(0xffff8f32)),
-                      )
-                    else
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back, color: Colors.white),
+                    IconButton(
+                      onPressed: () => Navigator.of(context).maybePop(),
+                      icon: const Icon(
+                        Icons.arrow_back_rounded,
+                        color: Color(0xffff8f32),
                       ),
+                      tooltip: 'Back to home',
+                    ),
                     Expanded(
                       child: SizedBox(
                         height: wide ? 68 : 48,
@@ -273,11 +271,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   void _openSection(int index) {
     if (index == section) return;
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => ProfileScreen(initialSection: index),
-      ),
-    );
+    setState(() => section = index);
   }
 }
 
